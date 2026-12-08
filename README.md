@@ -13,9 +13,9 @@ Official starter template for building plugins for **Noctrinth** (themes, sandbo
 
 - `plugin.json` — Plugin manifest validated against `plugin-schema.json` (`apiVersion: 1`).
 - `theme.css` — Starter CSS theme (applied and toggled live without restarting).
-- `index.js` — Starter extension running inside an isolated Web Worker (`noctrinth.fetch`, `noctrinth.storage`, `noctrinth.on`, `noctrinth.log`).
-- `sdk/index.d.ts` — TypeScript definitions for editor autocomplete.
-- `plugin-schema.json` — JSON Schema for manifest validation.
+- `index.js` — Starter extension running inside an isolated Web Worker (`noctrinth.fetch`, `noctrinth.storage`, `noctrinth.instances`, `noctrinth.files`, `noctrinth.host`, `noctrinth.on`, `noctrinth.log`).
+- `sdk/index.d.ts` — TypeScript definitions for editor autocomplete (including binary/streaming file APIs, user-granted folders, and release-pinned full-access host processes).
+- `plugin-schema.json` — JSON Schema for manifest validation (`permissions.files`, `permissions.fullAccess`, and `host` targets).
 
 ## Submitting to the Official Catalog
 

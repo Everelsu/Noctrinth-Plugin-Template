@@ -22,6 +22,8 @@
 		"description": { "type": "string", "maxLength": 300 },
 		"homepage": { "type": "string", "format": "uri" },
 		"icon": { "type": "string" },
+		"banner": { "type": "string" },
+		"tags": { "type": "array", "items": { "type": "string" } },
 		"styles": { "type": "array", "items": { "type": "string" } },
 		"entry": { "type": "string" },
 		"permissions": {
@@ -43,13 +45,21 @@
 						"enum": ["read", "write", "launch"]
 					}
 				},
+				"files": {
+					"type": "array",
+					"items": {
+						"type": "string",
+						"enum": ["read", "write"]
+					}
+				},
 				"ui": {
 					"type": "array",
 					"items": {
 						"type": "string",
-						"enum": ["notifications", "actions", "settings", "modal"]
+						"enum": ["notifications", "actions", "settings", "modal", "panel", "page", "clipboard"]
 					}
-				}
+				},
+				"fullAccess": { "type": "boolean" }
 			}
 		},
 		"settings": {
@@ -67,6 +77,15 @@
 					"min": { "type": "number" },
 					"max": { "type": "number" },
 					"cssVar": { "type": "string", "pattern": "^--[a-zA-Z0-9-]+$" },
+					"group": { "type": "string" },
+					"when": {
+						"type": "object",
+						"required": ["key", "equals"],
+						"properties": {
+							"key": { "type": "string" },
+							"equals": {}
+						}
+					},
 					"options": {
 						"type": "array",
 						"items": {
@@ -79,6 +98,56 @@
 						}
 					}
 				}
+			}
+		},
+		"presets": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"required": ["id", "name", "values"],
+				"properties": {
+					"id": { "type": "string", "minLength": 1 },
+					"name": { "type": "string", "minLength": 1 },
+					"description": { "type": "string" },
+					"values": { "type": "object" }
+				}
+			}
+		},
+		"pages": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"required": ["id", "title"],
+				"properties": {
+					"id": { "type": "string", "minLength": 1 },
+					"title": { "type": "string", "minLength": 1 },
+					"entry": { "type": "string" },
+					"html": { "type": "string" },
+					"tooltip": { "type": "string" }
+				}
+			}
+		},
+		"host": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"windows": { "$ref": "#/$defs/hostTarget" },
+				"macos": { "$ref": "#/$defs/hostTarget" },
+				"linux": { "$ref": "#/$defs/hostTarget" },
+				"default": { "$ref": "#/$defs/hostTarget" },
+				"reason": { "type": "string", "maxLength": 400 }
+			}
+		}
+	},
+	"$defs": {
+		"hostTarget": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["command"],
+			"properties": {
+				"command": { "type": "string", "minLength": 1 },
+				"runtime": { "type": "string", "enum": ["python", "python3", "node"] },
+				"args": { "type": "array", "items": { "type": "string" } }
 			}
 		}
 	}
